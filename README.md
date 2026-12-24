@@ -26,3 +26,13 @@ docker compose up
 pip install -r requirements.txt
 pytest
 ```
+
+## 依存の更新
+
+直接依存は `requirements.in` に書く。`requirements.txt` はそこから生成するロックファイル（推移的依存とハッシュを固定）なので、手で編集しない。
+
+```
+uv pip compile requirements.in -o requirements.txt --generate-hashes --universal --python-version 3.11
+```
+
+生成済みの版はそのまま引き継がれる。推移的依存も上げる場合は `--upgrade` を付ける。
